@@ -1,3 +1,1 @@
-// Incolla tra gli apici l'ID client OAuth di Google (finisce con .apps.googleusercontent.com).
-// Non è un segreto. La chiave di Gemini invece NON va scritta qui: si inserisce nell'app.
-self.CONFIG = { GOOGLE_CLIENT_ID: '' };
+self.CONFIG = { GOOGLE_CLIENT_ID: '283986003838-tjscdsq82t4r7ek542r7f2nsbaupr41p.apps.googleusercontent.com' };
