@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Assistente privato</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://generativelanguage.googleapis.com https://www.googleapis.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#ffe04a">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icona-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17181a);--ink:light-dark(#111214,#f1f1ee);--soft:light-dark(#f0f0ec,#25272a);--line:light-dark(#cfcfc8,#43464a);--dim:light-dark(#5b5d60,#b3b5b2);--bar:light-dark(#111214,#f1f1ee);--barink:light-dark(#fff,#17181a);--hi:#ffe04a;--red:light-dark(#b3261e,#ff9d94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",Roboto,system-ui,sans-serif;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}[hidden]{display:none!important}
+button{min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);border-radius:4px;background:none;font-weight:500;cursor:pointer}
+button.main{background:var(--ink);color:var(--bg)}button.quiet{border-color:transparent;padding-inline:10px}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #3d7bff;outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1.5px solid var(--line);border-radius:4px;background:var(--bg)}
+label{display:grid;gap:4px;font-weight:500}.err{color:var(--red);margin:0;font-weight:500}.dim{color:var(--dim);font-size:14px;margin:0}
+b.bar{background:var(--bar);color:var(--barink);font-weight:500;padding:1px 6px;border-radius:2px;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#lock{height:100%;overflow:auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+#foglio{background:var(--hi);color:#111214;padding:clamp(24px,5vw,72px);display:flex;flex-direction:column;justify-content:center;gap:24px}
+#foglio p{margin:0;font-size:clamp(25px,4vw,50px);line-height:1.32;font-weight:700;letter-spacing:-.015em}
+#foglio i{display:inline-block;background:#111214;height:.92em;vertical-align:-.1em;border-radius:2px}#foglio small{font-size:15px}
+#porta{padding:clamp(24px,5vw,64px);align-self:center;display:grid;gap:14px;max-width:460px}#porta h1{font-size:32px;line-height:1.05;margin:0;font-weight:800}
+@media(max-width:700px){#lock{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}#porta{align-self:start}#foglio{padding-block:32px}}
+</style>
+<main id="lock"><div id="foglio"><p>Scrivi a <i style="width:4.6em"></i> che <i style="width:2.6em"></i> arriva domani in <i style="width:5.4em"></i></p><small>Questo è ciò che vede chi risponde. I dati veri restano a te.</small></div>
+<form id="porta"><h1>Assistente privato</h1><p id="portaTesto" class="dim">Un momento…</p>
+<label>Password dell'archivio<input id="pass1" type="password" autocomplete="current-password" required></label>
+<label id="riga2" hidden>Ripeti la password<input id="pass2" type="password" autocomplete="new-password"></label>
+<p id="portaErr" class="err" role="alert"></p><button class="main" id="apri" disabled>Apri</button>
+<button type="button" class="quiet" id="cambiaModo" hidden></button>
+<p class="dim">Per ora usa solo dati inventati.</p></form></main>
+<style>
+#app{height:100%;display:grid;grid-template-columns:270px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#lato{background:var(--soft);padding:14px;display:flex;flex-direction:column;gap:10px;overflow:auto}#lato>*{flex-shrink:0}
+#lista{display:grid;gap:2px;flex:1;min-height:90px;overflow:auto;align-content:start}#lista button{border-color:transparent;text-align:left;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lista button[aria-current=true]{background:var(--bg);font-weight:700}
+#corpo{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
+#testa{display:flex;align-items:center;gap:8px;padding:8px 16px;border-bottom:1.5px solid var(--ink)}#testa h2{font-size:18px;margin:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#menu,#velo{display:none}
+#msgs{overflow:auto;padding:20px max(16px,calc((100% - 740px)/2));display:flex;flex-direction:column;gap:18px}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere;max-width:68ch}.msg.io{align-self:flex-end;background:var(--soft);padding:10px 14px;border-radius:4px;max-width:86%}
+.msg small{display:block;color:var(--dim);font-size:13px;margin-top:6px}.vuoto{margin:auto 0;max-width:34ch;font-size:clamp(24px,4vw,34px);line-height:1.2;font-weight:700}
+#scrivi{padding:10px max(16px,calc((100% - 740px)/2)) 14px;display:flex;gap:8px;align-items:end;border-top:1px solid var(--line)}#scrivi button{flex:none}#testo{resize:none;max-height:32vh}
+@media(max-width:760px){#app{grid-template-columns:minmax(0,1fr)}#menu{display:block}#lato{position:fixed;inset:0 20% 0 0;z-index:5;transform:translateX(-101%);visibility:hidden;transition:transform .18s,visibility .18s}.aperto #lato{transform:none;visibility:visible}.aperto #velo{display:block;position:fixed;inset:0;background:#0008;z-index:4}}
+</style>
+<div id="app" hidden><nav id="lato" aria-label="Conversazioni"><button class="main" id="nuova">Nuova conversazione</button><div id="lista"></div>
+<p id="stato" class="dim" role="status"></p><button id="sync">Sincronizza ora</button><button id="apriDiz">Dizionario</button><button id="apriImp">Impostazioni</button>
+<label class="dim">Chi risponde<select id="chi"><option value="finto">Prova, senza inviare nulla</option><option value="gemini">Gemini</option></select></label><button class="quiet" id="chiudi">Blocca</button></nav><div id="velo"></div>
+<section id="corpo"><header id="testa"><button id="menu" class="quiet">Elenco</button><h2 id="titolo"></h2><button id="collegaSu" hidden>Collega Drive</button><button id="elimina" class="quiet" hidden>Elimina</button></header>
+<div id="msgs" aria-live="polite"></div>
+<form id="scrivi"><textarea id="testo" rows="2" aria-label="Messaggio" placeholder="Scrivi il messaggio"></textarea><button class="main">Controlla</button></form></section></div>
+<style>
+dialog{width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:2px solid var(--ink);border-radius:6px;padding:20px;background:var(--bg);color:var(--ink);overflow:auto}dialog::backdrop{background:#0009}
+dialog[open]{display:grid;gap:14px}dialog h2{margin:0;font-size:24px;line-height:1.1}
+#prova{white-space:pre-wrap;overflow-wrap:anywhere;font-size:18px;line-height:2;border-block:1px solid var(--line);padding-block:12px}
+#prova button{all:unset;cursor:pointer;border-radius:2px}#prova button:focus-visible{outline:3px solid #3d7bff}#prova .bar{background:var(--bar);color:var(--barink);padding:3px 6px}#prova .dub{background:var(--hi);color:#111214;padding:3px 6px;font-weight:700}
+.righe{display:flex;gap:8px;flex-wrap:wrap}.voce{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}.voce span{flex:1;overflow-wrap:anywhere}
+#fDiz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#fDiz .l{grid-column:1/-1}
+</style>
+<dialog id="dlg" aria-labelledby="dlgT"><h2 id="dlgT">Uscirebbe questo</h2><p class="dim">Tocca una parola per coprirla. Tocca una parte coperta per scoprirla.</p><div id="prova"></div>
+<div id="scelte" class="righe" hidden><p class="dim" style="width:100%"><b id="nDub"></b></p><button id="copriTutte">Copri tutte</button><button id="lasciaTutte">Vanno bene così</button></div>
+<p id="motivi" class="err" role="alert"></p><div class="righe"><button class="main" id="invia">Invia</button><button id="annulla">Annulla</button></div></dialog>
+<dialog id="dDiz" aria-labelledby="dizT"><h2 id="dizT">Dizionario</h2><p class="dim">Queste voci vengono sempre coperte, su tutti i tuoi dispositivi.</p><div id="voci"></div>
+<form id="fDiz"><label>Tipo<select id="vTipo"><option>PERSONA</option><option>AZIENDA</option><option>PROGETTO</option><option>LUOGO</option></select></label><label>Genere<select id="vGen"><option value="">Non indicato</option><option value="F">Femminile</option><option value="M">Maschile</option></select></label>
+<label class="l">Nome completo<input id="vNome" required autocomplete="off"></label><label class="l">Altri modi di chiamarlo, separati da virgola<input id="vVar" autocomplete="off"></label><button class="main">Aggiungi</button><button type="button" id="chiudiDiz">Chiudi</button></form></dialog>
+<dialog id="dImp" aria-labelledby="impT"><h2 id="impT">Impostazioni</h2><form id="fImp" style="display:grid;gap:12px">
+<label>Chiave API di Gemini<input id="gKey" type="password" autocomplete="off" placeholder="Non inserita"></label><p class="dim">Resta cifrata su questo dispositivo e non viene sincronizzata.</p>
+<label>Modello<input id="gMod" autocomplete="off" required></label><label>Limite di invii al giorno<input id="gLim" type="number" min="1" max="500" required></label>
+<p class="dim">Indirizzo da autorizzare in Google Cloud: <span id="redir" style="overflow-wrap:anywhere;user-select:all"></span></p>
+<div class="righe"><button class="main">Salva</button><button type="button" id="chiudiImp">Chiudi</button></div></form></dialog>
+<dialog id="dEli" aria-labelledby="eliT"><h2 id="eliT">Eliminare la conversazione?</h2><p>Sparirà da tutti i dispositivi. I file cifrati già salvati su Drive ne conservano una copia.</p><div class="righe"><button class="main" id="eliSi">Elimina</button><button id="eliNo">Annulla</button></div></dialog>
+<script src="config.js"></script><script src="filtro.js"></script><script src="app.js"></script></body></html>
